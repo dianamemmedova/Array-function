@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <h1>Task 1</h1>
+    <h2>"JavaScript is a powerful programming language" → sözlərə böl, 4-cü sözü ekrana çıxar</h2>
+    <p id="task1"></p>
+    <br><br><hr>
+
+    <h1>Task 2</h1>
+    <h2>"Diana Memmedova" → split edib soyadı göstər</h2>
+    <p id="task2"></p>
+    <br><br><hr>
+
+    <h1>Task 3</h1>
+    <h2>["Hello", "my", "friend"] → "-" ilə join et</h2>
+    <p id="task3"></p>
+    <br><br><hr>
+
+    <h1>Task 4</h1>
+    <h2>[1, 2, 3, 4] → " | " ilə join et</h2>
+    <p id="task4"></p>
+    <br><br><hr>
+
+    <h1>Task 5</h1>
+    <h2>[2, 4, 6, 8] →  hər elementi 2 dəfə artır</h2>
+    <p id="task5"></p>
+    <br><br><hr>
+
+    <h1>Task 6</h1>
+    <h2>["nihat", "kamran", "fakhri"] → hər adın ilk hərfini böyük et</h2>
+    <p id="task6"></p>
+    <br><br><hr>
+
+    <h1>Task 7</h1>
+    <h2> ["apple", "banana", "kiwi", "orange"] → "kiwi" indeksini tap</h2>
+    <p id="task7"></p>
+    <br><br><hr>
+
+    <h1>Task 8</h1>
+    <h2> ["pen", "bag", "notebook", "pencil"] → "book" massivdə varmı? indexOf ilə yoxla</h2>
+    <p id="task8"></p>
+    <br><br><hr>
+
+    
+    <h1>Task 9</h1>
+    <h2> ["red", "green", "blue", "yellow"] → "green" sil, yerinə "black" əlavə et</h2>
+    <p id="task9"></p>
+    <br><br><hr>
+
+    <h1>Task 10</h1>
+    <h2>  [10, 20, 30, 40, 50] → 3-cü indeksdən sonra bütün elementləri sil</h2>
+    <p id="task10"></p>
+    <br><br><hr>
+    
+
+    <h1>Task 11</h1>
+    <h2>[1,2,3] və [4,5,6] → bir massivə birləşdir</h2>
+    <p id="task11"></p>
+    <br><br><hr>
+
+    <h1>Task 12</h1>
+    <h2>[1,3,5] və [2,4,6] → bir massivə birləşdir ve sırala</h2>
+    <p id="task12"></p>
+    <br><br><hr>
+
+    <h1>Task 13</h1>
+    <h2>[10, 25, 40, 3, 7, 90] → yalnız 20-dən böyük ədədləri seç</h2>
+    <p id="task13"></p>
+    <br><br><hr>
+    
+
+    <h1>Task 14</h1>
+    <h2>["Nihat", "Kamran", "Elvin", "Kanan", "Nermin"] → "N" ilə başlayanları filter et</h2>
+    <p id="task14"></p>
+    <br><br><hr>
+
+
+
+    <script>
+        //task 1
+        const task1 = document.getElementById('task1')
+        const sentence1 = "JavaScript is a powerful programming language"; // string olaraq cumlemiz var
+        const words1 = sentence1.split(" "); //split funksiyasi stringi arreye seviriri
+        task1.innerHTML = words1[3];  // ve arreyin 4 cu elementin goturmek ucun indeks 3 goturuk
+
+        //task 2
+        const task2 = document.getElementById('task2')
+        const fullName = "Diana Memmedova"; // stiring olaraq ad soyad var
+        const nameParts = fullName.split(" "); //split funksiyasi ile arreye keciririk
+        task2.innerHTML = nameParts[1]; // arreyin 2 ci elementini yeni soyadi goturuk
+
+        //task 3
+        const task3 = document.getElementById('task3')
+        const words = ["Hello", "my", "friend"]; // 3 sozden ibaret arreyimiz var
+        const joined = words.join("-"); // .join() methodu ile arreyi stringe ceviririk ve aralarnda - qoyuruq
+        task3.innerHTML = joined;
+
+        //task 4
+        const task4 = document.getElementById('task4')
+        const numbers = [1,2,3,4];  // reqemlerden ibaret arrayimiz var
+        const numjoined = numbers.join(" | "); // yene join ile onu stringe ceviririk
+        task4.innerHTML = numjoined;
+
+        //task 5
+        const task5 = document.getElementById('task5')
+        const numbers2 = [2,4,6,8];
+        // const addNum = numbers2.map(item => item * 2) // map funskiyasinda isdifade ederek her bir itemi 2 ye vururuq
+        const addNum =[];
+        numbers2.forEach(item => {
+              addNum.push(item * 2); // yada foreach ile arreyin her bir elementinin uzerinde emeliyat ede bileirik
+        });
+        task5.innerHTML = addNum;
+
+        //task 6
+        const task6 = document.getElementById('task6')
+        const names = ["nihad","kamran","diana"];  // map ile her bir elementin 0 ci indeksini gotururuk uppercase eliyirik sonra ise yerde qalan hisseni elave edirik
+        const CapitalName = names.map(item => item[0].toUpperCase()+item.slice(1))
+        task6.innerHTML = CapitalName;
+
+        //task 7 
+        const task7 = document.getElementById('task7')
+        const fruits = ["apple", "banana", "kiwi", "orange"];
+        const indexFruit = fruits.indexOf("kiwi");
+        task7.innerHTML = indexFruit;
+
+        //task 8 
+        const task8 = document.getElementById('task8')
+        const things = ["pen", "bag", "notebook", "pencil"] ;
+        const ishave = things.indexOf("book") >=0 ? "massivde bu element var!" : "massivde bu elemenmt yoxdur!!";
+        task8.innerHTML = ishave;
+
+        //task 9 
+        const task9 = document.getElementById('task9')
+        const colors = ["red", "green", "blue", "yellow"];
+        if(colors.indexOf("green") >= 0){
+            colors.splice(colors.indexOf("green"), 1, "black");
+        }
+        task9.innerHTML = colors;
+
+
+        //task 10 
+        const task10 = document.getElementById('task10')
+        let numbers3 =[10, 20, 30, 40, 50];
+        numbers3.splice(3);
+        task10.innerHTML = numbers3;
+
+        //task 11
+        const task11 = document.getElementById('task11')
+        let arr1 = [1,2,3];
+        let arr2 = [4,5,6];
+        let newArr = arr1.concat(arr2);
+        task11.innerHTML = newArr;
+
+
+         //task 12
+        const task12 = document.getElementById('task12')
+        let array1 = [1,3,5];
+        let array2 = [2,4,6];
+        let newArray = array1.concat(array2).sort((a,b) => a-b);
+        task12.innerHTML = newArray;
+
+        //task 13
+        const task13 = document.getElementById('task13')
+        let numbers4 = [10, 25, 40, 3, 7, 90];
+        let newNum = numbers4.filter(item => item >20)
+        task13.innerHTML = newNum;
+
+        
+        //task 14 
+        const task14 = document.getElementById('task14')
+        let childs = ["Nihat", "Kamran", "Elvin", "Kanan", "Nermin", "Razik"];
+        let newchild = childs.filter(item => item[0] == 'N')
+        task14.innerHTML =newchild
+
+    </script>
+
+</body>
+</html>
